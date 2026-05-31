@@ -1,0 +1,47 @@
+services:
+  xiaoai-tts-bridge:
+    image: xiaoai-tts-bridge:latest
+    build:
+      context: .
+      network: host
+    container_name: xiaoai-tts-bridge
+    restart: unless-stopped
+    ports:
+      - "8766:8766"
+      - "8765:8765"
+    volumes:
+      - audio_data:/audio
+      - mi_token:/data
+    env_file:
+      - .env
+    environment:
+      - AUDIO_DIR=/audio
+      # LAN IP the speaker uses to reach this host. Leave HTTP_HOST unset in .env
+      # to configure it from the WebUI setup wizard (recommended for Docker, since
+      # the container cannot reliably auto-detect the host's LAN IP).
+      - HTTP_HOST=${HTTP_HOST:-}
+      - HTTP_PORT=8766
+      - MCP_PORT=8765
+      - MCP_TRANSPORT=sse
+      - MI_TOKEN_DIR=/data
+    networks:
+      - bridge_net
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8766/health')"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+networks:
+  bridge_net:
+    driver: bridge
+
+volumes:
+  audio_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${AUDIO_HOST_DIR:-/tmp/tts-audio}
+  mi_token:

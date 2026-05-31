@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Secrets / config
+.env
+.env.local
+config.json
+/data/
+*.token
+mi_token/
+
+# Node
+node_modules/
+web/node_modules/
+web/dist/
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+
+# IDE
+.idea/
+.vscode/
+*.sublime-*
+
+# Internal / debug
+DEV_TEST.md
+test_fixes.md
+test_and_run.ps1
+tests/
+docs/
+scripts/
+
+# Docker
+.dockerignore
